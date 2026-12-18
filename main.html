@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Algorithm & Data Structure Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-badge">CS148</span>
+      <div>
+        <h1 class="subtitle">Interactive Algorithm &amp; Graph Traversal Lab</h1>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Visualization Mode">
+      <button id="tab-array" class="tab-btn active" role="tab" aria-selected="true" data-mode="array">
+        1D Arrays (Search &amp; Sort)
+      </button>
+      <button id="tab-grid" class="tab-btn" role="tab" aria-selected="false" data-mode="grid">
+        2D Grid (BFS &amp; DFS)
+      </button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel controls-panel" aria-label="Algorithm Controls">
+      <section class="control-group">
+        <label for="algorithm-select">Algorithm</label>
+        <select id="algorithm-select"></select>
+      </section>
+
+      <div id="array-controls">
+        <section class="control-group">
+          <label for="array-size">Array Size: <strong id="array-size-val">12</strong></label>
+          <input type="range" id="array-size" min="5" max="20" value="12" />
+        </section>
+
+        <section class="control-group">
+          <label for="dataset-preset">Dataset Distribution</label>
+          <select id="dataset-preset">
+            <option value="random">Random (Average Case)</option>
+            <option value="sorted">Sorted Ascending (Best Case)</option>
+            <option value="reverse">Reverse Sorted (Worst Case)</option>
+          </select>
+        </section>
+
+        <section class="control-group" id="target-group">
+          <label for="search-target">Search Target Value</label>
+          <div class="inline-input">
+            <input type="number" id="search-target" min="1" max="99" value="42" />
+            <button id="btn-pick-existing" class="btn btn-secondary btn-sm" title="Pick a random value currently in the array">
+              Pick In-Array
+            </button>
+          </div>
+        </section>
+
+        <button id="btn-generate-array" class="btn btn-secondary full-width">
+          Generate New Dataset
+        </button>
+      </div>
+
+      <div id="grid-controls" class="hidden">
+        <section class="control-group">
+          <label>Grid Interaction Tool</label>
+          <div class="tool-selector" role="group" aria-label="Grid editing tools">
+            <button class="tool-btn active" data-tool="wall">Draw / Erase Wall</button>
+            <button class="tool-btn" data-tool="start">Move Start (S)</button>
+            <button class="tool-btn" data-tool="target">Move Target (T)</button>
+          </div>
+        </section>
+
+        <div class="btn-row">
+          <button id="btn-random-maze" class="btn btn-secondary">Random Obstacles</button>
+          <button id="btn-clear-walls" class="btn btn-secondary">Clear Walls</button>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <section class="control-group predict-box">
+        <label class="checkbox-label" for="predict-mode">
+          <input type="checkbox" id="predict-mode" />
+          <span><strong>Predict Next Step</strong> (Active Mode)</span>
+        </label>
+        <p class="help-text">
+          Pauses before each comparison/expansion so you can click the next element you predict will be inspected.
+        </p>
+      </section>
+
+      <section class="control-group">
+        <label for="speed-slider">Playback Speed: <strong id="speed-val">1.0x</strong></label>
+        <input type="range" id="speed-slider" min="1" max="5" step="1" value="3" />
+      </section>
+
+      <div class="playback-bar" role="group" aria-label="Execution Playback">
+        <button id="btn-step-back" class="btn btn-secondary" title="Step Backward (Left Arrow)" aria-label="Step Backward">
+          &#9664; Back
+        </button>
+        <button id="btn-play-pause" class="btn btn-primary" aria-label="Play or Pause">
+          &#9654; Play
+        </button>
+        <button id="btn-step-forward" class="btn btn-secondary" title="Step Forward (Right Arrow)" aria-label="Step Forward">
+          Step &#9654;
+        </button>
+      </div>
+      <button id="btn-reset" class="btn btn-ghost full-width">Reset Execution</button>
+    </aside>
+
+    <section class="panel stage-panel">
+      <div id="status-banner" class="status-banner info" role="status" aria-live="polite">
+        Select an algorithm and press <strong>Play</strong> or <strong>Step</strong> to begin.
+      </div>
+
+      <div id="legend-bar" class="legend-bar" aria-label="Color and Symbol Legend"></div>
+
+      <div id="array-stage" class="stage-container" aria-label="Array Visualization"></div>
+
+      <div id="grid-stage" class="stage-container hidden" aria-label="2D Grid Visualization"></div>
+
+      <div class="metrics-strip" id="metrics-strip"></div>
+    </section>
+
+    <aside class="panel inspector-panel" aria-label="Code and State Inspector">
+      <div class="inspector-section">
+        <h2>Live Variables</h2>
+        <div id="variables-box" class="variables-grid"></div>
+      </div>
+
+      <div class="inspector-section">
+        <h2>Synchronized Pseudocode</h2>
+        <pre id="pseudocode-box" class="pseudocode"></pre>
+      </div>
+
+      <div class="inspector-section">
+        <h2>Complexity Reference</h2>
+        <div id="complexity-box" class="complexity-card"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
